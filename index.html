@@ -4,320 +4,251 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Что в часовом бизнесе можно поручить ИИ</title>
-<meta name="description" content="Семь задач торговли элитными часами, которые можно отдать ИИ-агенту, и что при этом стоит измерить.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Commissioner:wght@300;400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<meta name="description" content="Семь задач торговли элитными часами, которые можно отдать ИИ-агенту, и что остаётся за людьми.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-  :root {
-    --dial: #16264A;
-    --dial-deep: #0F1B36;
-    --rhodium: #D4D9E0;
-    --lume: #CFE8C9;
-    --paper: #EDEFF2;
-    --ink: #1B2130;
-    --steel: #5F6877;
-    --display: "Forum", "Times New Roman", serif;
-    --text: "Commissioner", "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--text);
-    font-weight: 400;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
-  p { margin: 0; text-wrap: pretty; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--lume); outline-offset: 3px; }
+  :root { --bg:#222222; --card:#2C2C2C; --card2:#333333; --mute:#9C9C9C; --white:#F4F4F4; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--white); font-family:"Montserrat",sans-serif; font-weight:300; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { width:min(1180px,100% - 2.5rem); margin:auto; }
+  .kicker { letter-spacing:.32em; text-transform:uppercase; font-size:.8rem; font-weight:400; display:flex; align-items:center; justify-content:center; gap:1.2rem; }
+  .kicker::before,.kicker::after { content:""; width:2.2rem; height:1px; background:var(--white); }
+  .marks { display:flex; justify-content:center; gap:7rem; margin:1rem 0 0; }
+  .marks span { width:2rem; height:1px; background:var(--white); position:relative; }
+  .marks span::after { content:""; position:absolute; left:50%; top:50%; width:.7rem; height:.7rem; border:1px solid var(--white); border-radius:50%; transform:translate(-50%,-50%); }
+  h1,h2 { font-weight:700; margin:0; text-align:center; }
+  h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); margin-top:1rem; }
+  .sub { text-align:center; color:var(--mute); margin:1rem auto 0; max-width:40rem; line-height:1.6; }
+  .btn { display:inline-block; padding:.9rem 2rem; border:1px solid var(--white); background:none; color:var(--white); font:inherit; font-weight:400; letter-spacing:.2em; cursor:pointer; transition:background .25s,color .25s; }
+  .btn:hover { background:var(--white); color:#111; }
+  :focus-visible { outline:1px solid var(--white); outline-offset:4px; }
 
-  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+  /* top bar */
+  .bar { position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 2.5rem; }
+  .bar .name { letter-spacing:.12em; font-weight:600; font-size:.9rem; }
+  .bar nav { display:flex; gap:2.5rem; font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+  .bar nav a { opacity:.85; } .bar nav a:hover { opacity:1; }
 
-  /* Hero: the dial */
-  .hero {
-    background: radial-gradient(120% 90% at 78% 40%, #1E3363 0%, var(--dial) 45%, var(--dial-deep) 100%);
-    color: var(--rhodium);
-    padding-block: clamp(3.5rem, 9vw, 7rem);
-  }
-  .hero .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(2.6rem, 6.2vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-    color: #F3F5F8;
-    max-width: 12ch;
-  }
-  .hero .lead {
-    margin-top: 1.75rem;
-    max-width: 52ch;
-    font-size: 1.125rem;
-    font-weight: 300;
-  }
-  .hero .term {
-    margin-top: 1.25rem;
-    max-width: 52ch;
-    font-size: 0.9375rem;
-    color: #A9B2C0;
-  }
-  .hero .term b { color: var(--lume); font-weight: 600; }
+  /* hero */
+  .hero { position:relative; height:min(92vh,860px); min-height:580px; display:flex; align-items:center; overflow:hidden; background:#111; }
+  .hero .ph { position:absolute; right:0; top:0; height:100%; width:62%; overflow:hidden; }
+  .hero .ph img { width:100%; height:100%; object-fit:cover; object-position:center 45%; transform:scale(1.08); animation:drift 20s ease-out forwards; }
+  .hero .ph::after { content:""; position:absolute; inset:-50%; background:linear-gradient(115deg,transparent 45%,rgba(255,255,255,.16) 50%,transparent 55%); transform:translateX(-60%); animation:glint 7s ease-in-out 1.2s infinite; }
+  @keyframes drift { to { transform:scale(1); } }
+  @keyframes glint { 0%{transform:translateX(-60%)} 35%,100%{transform:translateX(60%)} }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#111 36%,rgba(17,17,17,.55) 55%,rgba(17,17,17,0) 78%), linear-gradient(0deg,#222 0%,rgba(34,34,34,0) 18%); pointer-events:none; }
+  .hero .in { position:relative; z-index:2; text-align:center; padding:2rem; width:min(46rem,58%); margin-left:3vw; }
+  .hero h1 { font-size:clamp(2.3rem,5vw,4.1rem); line-height:1.1; margin-top:1.2rem; }
+  .hero p { max-width:36rem; margin:1.5rem auto 0; color:#D6D6D6; line-height:1.7; }
+  .hero .cta { margin-top:2.2rem; }
+  .in > * { opacity:0; transform:translateY(14px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .in > :nth-child(2){animation-delay:.15s} .in > :nth-child(3){animation-delay:.3s} .in > :nth-child(4){animation-delay:.45s} .in > :nth-child(5){animation-delay:.6s}
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .cue { position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%); z-index:2; width:1px; height:3.2rem; background:rgba(255,255,255,.25); overflow:hidden; }
+  .cue::after { content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:#fff; animation:cue 2.2s ease-in-out infinite; }
+  @keyframes cue { to { top:100%; } }
 
-  .movement { margin: 0; justify-self: center; width: min(100%, 380px); }
-  .movement svg { display: block; width: 100%; height: auto; }
-  .movement figcaption {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.875rem;
-    color: #8F99A9;
-  }
-  .cage { transform-box: view-box; transform-origin: 100px 100px; animation: turn 60s linear infinite; }
-  .balance { transform-box: view-box; transform-origin: 100px 100px; animation: swing 0.9s ease-in-out infinite alternate; }
-  @keyframes turn { to { transform: rotate(360deg); } }
-  @keyframes swing { from { transform: rotate(-150deg); } to { transform: rotate(150deg); } }
-  @media (prefers-reduced-motion: reduce) {
-    .cage, .balance { animation: none; }
-  }
+  /* demo */
+  .demo { padding:7rem 0 6rem; }
+  .scan { display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center; margin-top:3.5rem; }
+  .photo { position:relative; background:var(--card); aspect-ratio:1; overflow:hidden; }
+  .photo img { width:100%; height:100%; object-fit:cover; transition:filter .6s; }
+  .photo.run img { filter:brightness(.8) contrast(1.1); }
+  .beam { position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,#fff,transparent); box-shadow:0 0 22px 6px rgba(255,255,255,.35); top:0; opacity:0; }
+  .photo.run .beam { animation:beam 2.4s ease-in-out 1; opacity:1; }
+  @keyframes beam { 0%{top:3%} 60%{top:95%} 100%{top:3%;opacity:0} }
+  .frame { position:absolute; width:1.8rem; height:1.8rem; border-color:var(--white); border-style:solid; border-width:0; transition:all 1.2s cubic-bezier(.3,.7,.2,1); }
+  .f1{top:1rem;left:1rem;border-top-width:1px;border-left-width:1px} .f2{top:1rem;right:1rem;border-top-width:1px;border-right-width:1px}
+  .f3{bottom:1rem;left:1rem;border-bottom-width:1px;border-left-width:1px} .f4{bottom:1rem;right:1rem;border-bottom-width:1px;border-right-width:1px}
+  .photo.lock .f1{top:30%;left:28%} .photo.lock .f2{top:30%;right:28%} .photo.lock .f3{bottom:30%;left:28%} .photo.lock .f4{bottom:30%;right:28%}
+  .status { position:absolute; left:1.2rem; bottom:1.2rem; font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; opacity:0; transition:opacity .4s; }
+  .photo.run .status { opacity:1; }
+  .spec h3 { letter-spacing:.25em; text-transform:uppercase; font-weight:600; font-size:1.2rem; margin:0; min-height:1.5em; }
+  .spec .model { color:var(--mute); margin:.3rem 0 1.4rem; min-height:1.4em; }
+  .spec dl { margin:0; }
+  .spec .r { display:grid; grid-template-columns:11rem 1fr; padding:.7rem 0; border-bottom:1px solid #3A3A3A; }
+  .spec dt { color:var(--mute); font-size:.88rem; } .spec dd { margin:0; font-weight:400; min-height:1.3em; }
+  .spec dd:empty::before { content:""; display:block; width:55%; height:.7em; margin-top:.3em; background:#333; }
+  .spec .actions { display:flex; align-items:center; gap:1.4rem; margin-top:1.8rem; }
+  .done { color:var(--mute); font-size:.85rem; opacity:0; transition:opacity .5s; } .done.on { opacity:1; }
+  .note { color:#7E7E7E; font-size:.78rem; margin-top:1.2rem; line-height:1.5; }
 
-  /* Tasks */
-  .tasks { padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .section-head { max-width: 62ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
-  .section-head p { margin-top: 0.9rem; color: var(--steel); }
+  /* path */
+  .path { padding:5rem 0 6rem; background:#1D1D1D; }
+  .steps { list-style:none; margin:4rem 0 0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative; }
+  .steps::before { content:""; position:absolute; top:.55rem; left:10%; right:10%; height:1px; background:#444; }
+  .steps .fill { position:absolute; top:.55rem; left:10%; height:1px; background:#fff; width:0; transition:width 2.4s cubic-bezier(.3,.7,.2,1); }
+  .path.on .fill { width:80%; }
+  .steps li { text-align:center; position:relative; padding:0 .6rem; }
+  .steps li .dot { width:1.1rem; height:1.1rem; border:1px solid #666; border-radius:50%; margin:0 auto; background:#1D1D1D; position:relative; z-index:1; transition:border-color .4s, box-shadow .4s; }
+  .path.on li .dot { border-color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.06); }
+  .path.on li:nth-child(3) .dot{transition-delay:.5s} .path.on li:nth-child(4) .dot{transition-delay:1s} .path.on li:nth-child(5) .dot{transition-delay:1.5s} .path.on li:nth-child(6) .dot{transition-delay:2s}
+  .steps b { display:block; margin-top:1.4rem; letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; font-weight:600; }
+  .steps span { display:block; color:var(--mute); font-size:.85rem; margin-top:.6rem; line-height:1.5; }
+  .steps .who { color:#fff; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; margin-top:.8rem; opacity:.6; }
 
-  .task {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
-    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-    padding-block: 2rem;
-    border-top: 1px solid #C9CFD8;
-  }
-  .task:last-child { border-bottom: 1px solid #C9CFD8; }
-  .task h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.15; }
-  .task dl {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-  .task dt { font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.4rem; }
-  .task dd { margin: 0; font-size: 0.9875rem; line-height: 1.6; }
-  .task .measure dd { color: var(--steel); }
-  .task .measure dt::before {
-    content: "";
-    display: inline-block;
-    width: 0.55em; height: 0.55em;
-    margin-right: 0.45em;
-    border-radius: 50%;
-    background: var(--lume);
-    box-shadow: 0 0 0 1px #9DB99A;
-    vertical-align: 0.05em;
-  }
+  /* tasks */
+  .tasks { padding:6rem 0; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; margin-top:3.5rem; }
+  .card { perspective:1200px; min-height:470px; position:relative; }
+  .card .face { position:absolute; inset:0; backface-visibility:hidden; transition:transform .8s cubic-bezier(.3,.7,.2,1); display:flex; flex-direction:column; background:var(--card); }
+  .card .front { align-items:center; text-align:center; }
+  .card .front .pic { width:100%; height:270px; overflow:hidden; background:#2A2A2A; }
+  .card .front .pic img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.3,.7,.2,1); }
+  .card:hover .front .pic img { transform:scale(1.06); }
+  .card .front h3 { letter-spacing:.22em; text-transform:uppercase; font-size:.92rem; font-weight:600; margin:1.6rem 1rem 0; }
+  .card .front p { color:var(--mute); font-size:.85rem; margin:.6rem 1rem 0; }
+  .card .front .dash { width:2rem; height:1px; background:var(--white); margin:1.1rem auto 0; }
+  .card .front .btn { margin:auto auto 1.6rem; padding:.6rem 1.4rem; font-size:.78rem; }
+  .card .back { transform:rotateY(180deg); background:var(--card2); padding:1.8rem 1.6rem; }
+  .card.flip .front { transform:rotateY(-180deg); } .card.flip .back { transform:rotateY(0); }
+  .back h3 { letter-spacing:.22em; text-transform:uppercase; font-size:.92rem; font-weight:600; margin:0 0 .4rem; text-align:center; }
+  .back b { display:block; letter-spacing:.18em; text-transform:uppercase; font-size:.7rem; font-weight:600; color:var(--mute); margin-top:1.2rem; }
+  .back p { margin:.4rem 0 0; font-size:.9rem; line-height:1.55; }
+  .back .btn { margin:auto auto 0; padding:.6rem 1.4rem; font-size:.78rem; }
 
-  /* People */
-  .people { background: var(--dial); color: var(--rhodium); padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .people h2 { color: #F3F5F8; }
-  .people .section-head p { color: #A9B2C0; }
-  .people ul {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem);
-  }
-  .people li h3 { font-size: 1.5rem; color: #F3F5F8; margin-bottom: 0.6rem; }
-  .people li p { font-weight: 300; }
+  /* people */
+  .people { position:relative; padding:8rem 0; overflow:hidden; }
+  .people > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.22; }
+  .people::before { content:""; position:absolute; inset:0; background:radial-gradient(70% 90% at 50% 50%,rgba(34,34,34,.2),#222 85%); z-index:1; }
+  .people .wrap { position:relative; z-index:2; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:3rem; margin-top:3rem; text-align:center; }
+  .cols h3 { font-weight:700; font-size:1.35rem; margin:0 0 .9rem; } .cols p { color:#D0D0D0; line-height:1.65; margin:0; }
 
-  /* Measure */
-  .method { padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .method ol { margin: 0; padding: 0; list-style: none; counter-reset: step; max-width: 62ch; }
-  .method li {
-    counter-increment: step;
-    display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline;
-    padding-block: 0.85rem;
-  }
-  .method li::before {
-    content: counter(step);
-    font-family: var(--display);
-    font-size: 1.75rem;
-    line-height: 1;
-    color: var(--dial);
-  }
+  footer { display:flex; justify-content:space-between; padding:2.5rem; letter-spacing:.3em; text-transform:uppercase; font-size:.78rem; }
 
-  footer { padding-block: 2rem 3rem; color: var(--steel); font-size: 0.875rem; }
-
-  @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .movement { width: min(70%, 300px); }
-    .task { grid-template-columns: 1fr; }
-    .people ul { grid-template-columns: 1fr; }
+  @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,1fr);} .bar nav{display:none;} }
+  @media (max-width:820px){
+    .hero .ph{width:100%;opacity:.4} .hero .in{width:100%;margin:0}
+    .scan,.cols{grid-template-columns:1fr;} .marks{gap:3rem;}
+    .steps{grid-template-columns:1fr;gap:2rem} .steps::before,.steps .fill{display:none}
   }
-  @media (max-width: 640px) {
-    .task dl { grid-template-columns: 1fr; gap: 1.1rem; }
-  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .in > *{opacity:1;transform:none} }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Что в&nbsp;часовом бизнесе можно поручить ИИ</h1>
-      <p class="lead">Мы в&nbsp;Дубае продаём элитные часы, украшения и&nbsp;люксовые сумки, новые и&nbsp;подержанные, из&nbsp;наличия и&nbsp;под заказ. Ещё выкупаем, меняем и&nbsp;берём на&nbsp;комиссию. Здесь семь задач, которые можно отдать ИИ-агенту, и&nbsp;то, что остаётся за&nbsp;людьми.</p>
-      <p class="term"><b>ИИ-агент</b> — программа, которая выполняет задачу по&nbsp;шагам и&nbsp;отдаёт результат человеку на&nbsp;проверку.</p>
-    </div>
-    <figure class="movement">
-      <svg viewBox="0 0 200 200" role="img" aria-label="Схема турбийона: вращающаяся каретка с балансом внутри">
-        <circle cx="100" cy="100" r="97" fill="none" stroke="#2C4275" stroke-width="2"/>
-        <circle cx="100" cy="100" r="91" fill="none" stroke="#3A5288" stroke-width="0.6"/>
-        <g class="cage" fill="none" stroke="#D4D9E0">
-          <circle cx="100" cy="100" r="74" stroke-width="2.2"/>
-          <circle cx="100" cy="100" r="68" stroke-width="0.6" stroke-dasharray="1.6 3.2"/>
-          <path d="M100 100 L100 26 M100 100 L164.1 137 M100 100 L35.9 137" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="100" cy="26" r="4.2" fill="#16264A" stroke-width="1.4"/>
-          <circle cx="164.1" cy="137" r="4.2" fill="#16264A" stroke-width="1.4"/>
-          <circle cx="35.9" cy="137" r="4.2" fill="#16264A" stroke-width="1.4"/>
-          <g transform="translate(138 70)">
-            <circle r="13" stroke-width="1.2"/>
-            <path d="M0 -13 V13 M-13 0 H13 M-9.2 -9.2 L9.2 9.2 M-9.2 9.2 L9.2 -9.2" stroke-width="0.7"/>
-          </g>
-        </g>
-        <g class="balance" fill="none" stroke="#D4D9E0">
-          <circle cx="100" cy="100" r="44" stroke-width="3.2"/>
-          <path d="M100 56 V144 M56 100 H144" stroke-width="2"/>
-          <circle cx="100" cy="56" r="2.4" fill="#D4D9E0"/>
-          <circle cx="100" cy="144" r="2.4" fill="#D4D9E0"/>
-          <circle cx="56" cy="100" r="2.4" fill="#D4D9E0"/>
-          <circle cx="144" cy="100" r="2.4" fill="#D4D9E0"/>
-          <path d="M100 100 m0 -5 a5 5 0 1 1 -5 5 a9 9 0 1 1 9 9 a13 13 0 1 1 -13 -13 a17 17 0 1 1 17 17 a21 21 0 1 1 -21 -21" stroke="#CFE8C9" stroke-width="0.8"/>
-        </g>
-        <circle cx="100" cy="100" r="3.6" fill="#CFE8C9"/>
-      </svg>
-      <figcaption>Каретка турбийона обычно делает оборот за&nbsp;минуту</figcaption>
-    </figure>
+<section class="hero">
+  <div class="bar">
+    <span class="name">AI × WATCH BUSINESS</span>
+    <nav><a href="#demo">Как это выглядит</a><a href="#tasks">Семь задач</a><a href="#people">Люди</a></nav>
   </div>
-</header>
+  <div class="ph"><img src="https://tourbillonwatch.ru/files/images/catalog/product-photo/image/c1/fd/c1fd9d938b0eeb2d4e20071436938cc2.jpg" alt=""></div>
+  <div class="in">
+    <div class="kicker">Искусственный интеллект</div>
+    <h1>Что в часовом бизнесе<br>можно поручить ИИ</h1>
+    <div class="marks"><span></span><span></span><span></span></div>
+    <p>Элитные часы, украшения и сумки, Дубай. Семь задач, которые можно отдать ИИ-агенту, и то, что остаётся за людьми.</p>
+    <div class="cta"><a class="btn" href="#demo">Смотреть демо</a></div>
+  </div>
+  <div class="cue"></div>
+</section>
 
-<main>
-  <section class="tasks" aria-labelledby="tasks-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="tasks-title">Семь задач для агента</h2>
-        <p>Цифр об&nbsp;экономии времени пока нет. Для каждой задачи указано, что засечь до и&nbsp;после.</p>
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="kicker">Как это выглядит</div>
+    <h2>Фото часов — готовая карточка</h2>
+    <p class="sub">Агент смотрит на снимок, определяет модель и собирает характеристики.</p>
+    <div class="scan">
+      <div class="photo" id="photo">
+        <img src="https://tourbillonwatch.ru/files/images/catalog/product/image/85/98/859853eda7450d2fbe73f969029db50707393a.jpg" alt="Patek Philippe Nautilus">
+        <span class="frame f1"></span><span class="frame f2"></span><span class="frame f3"></span><span class="frame f4"></span>
+        <div class="beam"></div>
+        <div class="status" id="status">Анализ снимка</div>
       </div>
-
-      <article class="task">
-        <h3>Модель и&nbsp;характеристики по&nbsp;фото</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Для каждого снимка вручную искать модель, референс и&nbsp;характеристики. Референс — номер модели в&nbsp;каталоге производителя.</dd></div>
-          <div><dt>Что делает агент</dt><dd>По&nbsp;фото предлагает модель и&nbsp;референс, собирает характеристики: корпус, калибр, материалы. Отмечает, в&nbsp;чём не&nbsp;уверен. С&nbsp;часами всё сверяет человек.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько минут уходит на&nbsp;одну карточку часов сейчас и&nbsp;с&nbsp;агентом.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Посты и&nbsp;сторис для Instagram</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Писать текст поста по&nbsp;фото, потом сокращать его или переписывать, чтобы лучше продавал.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Из&nbsp;карточки часов пишет пост и&nbsp;сторис сразу в&nbsp;двух вариантах: коротком и&nbsp;подробном.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: время на&nbsp;один пост от&nbsp;готовых фото до&nbsp;публикации.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Переводы</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Клиенты из&nbsp;разных стран говорят по-русски и&nbsp;по-английски. Тексты и&nbsp;сообщения приходится переводить и&nbsp;проверять.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Переводит текст на&nbsp;английский и&nbsp;прикладывает русскую версию, чтобы можно было проверить смысл.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько переводов в&nbsp;неделю и&nbsp;сколько минут уходит на&nbsp;каждый.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Первый ответ в&nbsp;мессенджерах</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Клиент пишет в&nbsp;Telegram, Instagram или WhatsApp, какие часы ищет. На&nbsp;каждый запрос нужно ответить и&nbsp;уточнить детали.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Готовит черновик ответа с&nbsp;уточняющими вопросами: какая модель, новые или подержанные, к&nbsp;какому сроку. Отправляет человек.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: время от&nbsp;сообщения клиента до&nbsp;первого ответа.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Поиск часов под заказ</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Если нужной модели нет в&nbsp;наличии, искать её у&nbsp;продавцов и&nbsp;сравнивать цены и&nbsp;наличие.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Сводит найденные предложения в&nbsp;одну таблицу: состояние, комплект, цена, наличие, ссылка. Решение о&nbsp;покупке принимает человек.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько часов уходит на&nbsp;один поиск.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Учёт запросов и&nbsp;наличия</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Запросы, наличие, фото и&nbsp;история сделок хранятся в&nbsp;телефоне. Чтобы найти нужное, приходится листать чаты и&nbsp;галерею.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Ведёт таблицу запросов и&nbsp;таблицу наличия. Сообщает, когда в&nbsp;наличии появилась модель, которую кто-то ждёт.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько минут в&nbsp;день уходит на&nbsp;поиск нужного фото, сообщения или записи.</dd></div>
-        </dl>
-      </article>
-
-      <article class="task">
-        <h3>Отчёт о&nbsp;проверке часов</h3>
-        <dl>
-          <div><dt>Рутина, которая уходит</dt><dd>Чаще всего клиенты спрашивают: «Это точно оригинал?» и&nbsp;«Это точно новые часы?» На&nbsp;каждый такой вопрос нужен подробный ответ.</dd></div>
-          <div><dt>Что делает агент</dt><dd>Из&nbsp;заметок мастера после проверки собирает понятный отчёт для клиента: что проверили и&nbsp;что увидели. Саму проверку делает человек.</dd></div>
-          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько времени уходит на&nbsp;ответ о&nbsp;подлинности сейчас и&nbsp;с&nbsp;готовым отчётом.</dd></div>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  <section class="people" aria-labelledby="people-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="people-title">Что остаётся за&nbsp;людьми</h2>
-        <p>Агент готовит материалы. Решает и&nbsp;отвечает клиенту человек.</p>
+      <div class="spec">
+        <h3 id="brand"></h3>
+        <div class="model" id="model"></div>
+        <dl id="rows"></dl>
+        <div class="actions"><button class="btn" id="go">Определить по фото</button><span class="done" id="done">Готово. Дальше карточку проверяет человек.</span></div>
+        <p class="note">Характеристики взяты из карточки этих часов на Tourbillonwatch.ru. В демо они записаны заранее, настоящий агент здесь не работает.</p>
       </div>
-      <ul>
-        <li>
-          <h3>Проверка подлинности и&nbsp;состояния</h3>
-          <p>Её делает мастер с&nbsp;многолетним опытом в&nbsp;сервисном центре. Он&nbsp;разбирает механизм, видит полировку, вскрытие и&nbsp;чужое вмешательство.</p>
-        </li>
-        <li>
-          <h3>Цены и&nbsp;решения по&nbsp;сделкам</h3>
-          <p>Что купить, за&nbsp;сколько продать и&nbsp;какое предложение сделать клиенту, решает владелец.</p>
-        </li>
-        <li>
-          <h3>Сообщения клиентам и&nbsp;публикации</h3>
-          <p>Агент пишет черновик. Проверяет и&nbsp;отправляет человек.</p>
-        </li>
-      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="method" aria-labelledby="method-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="method-title">Как посчитать экономию</h2>
-        <p>Хватит секундомера в&nbsp;телефоне.</p>
-      </div>
-      <ol>
-        <li>Выберите одну задачу из&nbsp;списка.</li>
-        <li>Пять раз засеките, сколько она занимает сейчас.</li>
-        <li>Пять раз засеките её же с&nbsp;агентом.</li>
-        <li>Умножьте разницу на&nbsp;число повторов задачи в&nbsp;неделю. Получится время, которое освобождается за&nbsp;неделю.</li>
-      </ol>
+<section class="path" id="path">
+  <div class="wrap">
+    <div class="kicker">Путь одной карточки</div>
+    <h2>От снимка до публикации</h2>
+    <ol class="steps">
+      <div class="fill"></div>
+      <li><div class="dot"></div><b>Фото</b><span>Снимок часов на iPhone</span><div class="who">Человек</div></li>
+      <li><div class="dot"></div><b>Модель</b><span>Референс и характеристики</span><div class="who">Агент</div></li>
+      <li><div class="dot"></div><b>Текст</b><span>Пост и сторис, русский и английский</span><div class="who">Агент</div></li>
+      <li><div class="dot"></div><b>Проверка</b><span>Сверка с часами и правка текста</span><div class="who">Человек</div></li>
+      <li><div class="dot"></div><b>Публикация</b><span>Instagram и Telegram</span><div class="who">Человек</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tasks" id="tasks">
+  <div class="wrap">
+    <div class="kicker">Семь задач</div>
+    <h2>Что можно отдать агенту</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <img src="https://tourbillonwatch.ru/files/images/catalog/product/image/10/46/104622ae8bbb89bbda2cd77878ee4583ff3232.jpeg" alt="">
+  <div class="wrap">
+    <div class="kicker">Что остаётся за людьми</div>
+    <h2>Агент готовит, человек решает</h2>
+    <div class="marks"><span></span><span></span><span></span></div>
+    <div class="cols">
+      <div><h3>Проверка подлинности</h3><p>Мастер с многолетним опытом в сервисном центре разбирает механизм и видит полировку, вскрытие и чужое вмешательство.</p></div>
+      <div><h3>Цены и сделки</h3><p>Что купить, за сколько продать и какое предложение сделать клиенту, решает владелец.</p></div>
+      <div><h3>Сообщения клиентам</h3><p>Агент пишет черновик. Проверяет и отправляет человек.</p></div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
-<footer>
-  <div class="wrap">Дубай, 2026</div>
-</footer>
+<footer><span>Неофициальная страница</span><span>Дубай 2026</span></footer>
 
+<script>
+const spec=[["Референс","5811/1G-001"],["Материал корпуса","18-к белое золото"],["Диаметр","43 мм"],["Циферблат","Синий"],["Механизм","Автоматический"],["Калибр","315 S C"],["Запас хода","48 часов"],["Браслет","Белое золото"]];
+const $=id=>document.getElementById(id);
+const photo=$("photo"), rows=$("rows");
+rows.innerHTML=spec.map(([a])=>`<div class="r"><dt>${a}</dt><dd></dd></div>`).join("");
+let timers=[];
+function type(el,text,speed){ el.textContent=""; [...text].forEach((ch,i)=>timers.push(setTimeout(()=>el.textContent+=ch,i*speed))); }
+function run(){
+  timers.forEach(clearTimeout); timers=[];
+  rows.querySelectorAll("dd").forEach(d=>d.textContent=""); $("brand").textContent=""; $("model").textContent=""; $("done").classList.remove("on");
+  photo.classList.remove("run","lock"); void photo.offsetWidth; photo.classList.add("run");
+  $("status").textContent="Анализ снимка"; $("go").textContent="Определить по фото";
+  timers.push(setTimeout(()=>{ photo.classList.add("lock"); $("status").textContent="Циферблат найден"; },1400));
+  timers.push(setTimeout(()=>{ type($("brand"),"Patek Philippe",45); },2400));
+  timers.push(setTimeout(()=>{ type($("model"),"Nautilus 5811",45); },3100));
+  const dds=rows.querySelectorAll("dd");
+  spec.forEach(([,v],i)=>timers.push(setTimeout(()=>type(dds[i],v,28),3800+i*420)));
+  timers.push(setTimeout(()=>{ $("done").classList.add("on"); $("go").textContent="Повторить"; photo.classList.remove("run"); },3800+spec.length*420+500));
+}
+$("go").onclick=run;
+let auto=false;
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!auto){auto=true;run();} }),{threshold:.55}).observe(photo);
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) $("path").classList.add("on"); }),{threshold:.5}).observe($("path"));
+
+const base="https://tourbillonwatch.ru/files/images/catalog/product/image/";
+const T=[
+ ["Модель по фото","Определение и характеристики","32/30/3230784c599d909ba0f9d8de528699a26a8aa0.png","Вручную искать модель, референс и характеристики по каждому снимку.","По фото предлагает модель и референс, собирает характеристики. Сверяет человек.","Минуты на одну карточку сейчас и с агентом."],
+ ["Посты и сторис","Тексты для Instagram","46/80/46803318d61b5e17f40002a8310db831a5dd72.png","Писать пост, потом сокращать или переписывать.","Из карточки часов пишет пост и сторис в двух вариантах.","Время на один пост от фото до публикации."],
+ ["Переводы","Русский и английский","93/32/93320339c1cd8a86c78e7930630c62372a3fbe.jpg","Переводить тексты и сообщения клиентам из разных стран.","Переводит на английский и прикладывает русскую версию.","Переводов в неделю и минут на каждый."],
+ ["Первый ответ","Telegram, Instagram, WhatsApp","20/31/203111b20bc4aa29f07466da30f41227e20d8c.png","Отвечать на каждый запрос и уточнять детали.","Готовит черновик с уточняющими вопросами. Отправляет человек.","Время до первого ответа клиенту."],
+ ["Поиск под заказ","Когда модели нет в наличии","93/93/939330a071bb35bf1959bde44b2e18ec26083d.jpg","Искать модель у продавцов, сравнивать цены и наличие.","Сводит предложения в одну таблицу. Решает человек.","Часы на один поиск."],
+ ["Учёт запросов","Кто что ждёт","28/31/2831535b72a212be97bd7c2345976ccd80a0cc.png","Листать чаты и галерею, чтобы найти нужное.","Ведёт таблицы запросов и наличия, напоминает о поступлениях.","Минуты в день на поиск записи."],
+ ["Отчёт о проверке","«Это точно оригинал?»","10/46/104622ae8bbb89bbda2cd77878ee4583ff3232.jpeg","Подробно отвечать на вопрос о подлинности.","Из заметок мастера собирает понятный отчёт. Проверяет человек.","Время на ответ о подлинности."]
+];
+$("grid").innerHTML=T.map(t=>`<div class="card">
+ <div class="face front"><div class="pic"><img src="${base+t[2]}" alt=""></div><h3>${t[0]}</h3><p>${t[1]}</p><div class="dash"></div><button class="btn" data-flip>узнать</button></div>
+ <div class="face back"><h3>${t[0]}</h3>
+  <b>Рутина уходит</b><p>${t[3]}</p><b>Делает агент</b><p>${t[4]}</p><b>Что измерить</b><p>${t[5]}</p><button class="btn" data-flip>назад</button></div></div>`).join("");
+$("grid").addEventListener("click",e=>{ if(!e.target.closest("[data-flip]")) return; e.target.closest(".card").classList.toggle("flip"); });
+</script>
 </body>
 </html>
