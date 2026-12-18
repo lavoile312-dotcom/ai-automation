@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что в часовом бизнесе можно поручить ИИ</title>
+<meta name="description" content="Семь задач торговли элитными часами, которые можно отдать ИИ-агенту, и что при этом стоит измерить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Commissioner:wght@300;400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --dial: #16264A;
+    --dial-deep: #0F1B36;
+    --rhodium: #D4D9E0;
+    --lume: #CFE8C9;
+    --paper: #EDEFF2;
+    --ink: #1B2130;
+    --steel: #5F6877;
+    --display: "Forum", "Times New Roman", serif;
+    --text: "Commissioner", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--lume); outline-offset: 3px; }
+
+  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+  /* Hero: the dial */
+  .hero {
+    background: radial-gradient(120% 90% at 78% 40%, #1E3363 0%, var(--dial) 45%, var(--dial-deep) 100%);
+    color: var(--rhodium);
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.2vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: #F3F5F8;
+    max-width: 12ch;
+  }
+  .hero .lead {
+    margin-top: 1.75rem;
+    max-width: 52ch;
+    font-size: 1.125rem;
+    font-weight: 300;
+  }
+  .hero .term {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    font-size: 0.9375rem;
+    color: #A9B2C0;
+  }
+  .hero .term b { color: var(--lume); font-weight: 600; }
+
+  .movement { margin: 0; justify-self: center; width: min(100%, 380px); }
+  .movement svg { display: block; width: 100%; height: auto; }
+  .movement figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #8F99A9;
+  }
+  .cage { transform-box: view-box; transform-origin: 100px 100px; animation: turn 60s linear infinite; }
+  .balance { transform-box: view-box; transform-origin: 100px 100px; animation: swing 0.9s ease-in-out infinite alternate; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes swing { from { transform: rotate(-150deg); } to { transform: rotate(150deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cage, .balance { animation: none; }
+  }
+
+  /* Tasks */
+  .tasks { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .section-head { max-width: 62ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+  .section-head p { margin-top: 0.9rem; color: var(--steel); }
+
+  .task {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: 2rem;
+    border-top: 1px solid #C9CFD8;
+  }
+  .task:last-child { border-bottom: 1px solid #C9CFD8; }
+  .task h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.15; }
+  .task dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .task dt { font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.4rem; }
+  .task dd { margin: 0; font-size: 0.9875rem; line-height: 1.6; }
+  .task .measure dd { color: var(--steel); }
+  .task .measure dt::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em; height: 0.55em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: var(--lume);
+    box-shadow: 0 0 0 1px #9DB99A;
+    vertical-align: 0.05em;
+  }
+
+  /* People */
+  .people { background: var(--dial); color: var(--rhodium); padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .people h2 { color: #F3F5F8; }
+  .people .section-head p { color: #A9B2C0; }
+  .people ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .people li h3 { font-size: 1.5rem; color: #F3F5F8; margin-bottom: 0.6rem; }
+  .people li p { font-weight: 300; }
+
+  /* Measure */
+  .method { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .method ol { margin: 0; padding: 0; list-style: none; counter-reset: step; max-width: 62ch; }
+  .method li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline;
+    padding-block: 0.85rem;
+  }
+  .method li::before {
+    content: counter(step);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--dial);
+  }
+
+  footer { padding-block: 2rem 3rem; color: var(--steel); font-size: 0.875rem; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .movement { width: min(70%, 300px); }
+    .task { grid-template-columns: 1fr; }
+    .people ul { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .task dl { grid-template-columns: 1fr; gap: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Что в&nbsp;часовом бизнесе можно поручить ИИ</h1>
+      <p class="lead">Мы в&nbsp;Дубае продаём элитные часы, украшения и&nbsp;люксовые сумки, новые и&nbsp;подержанные, из&nbsp;наличия и&nbsp;под заказ. Ещё выкупаем, меняем и&nbsp;берём на&nbsp;комиссию. Здесь семь задач, которые можно отдать ИИ-агенту, и&nbsp;то, что остаётся за&nbsp;людьми.</p>
+      <p class="term"><b>ИИ-агент</b> — программа, которая выполняет задачу по&nbsp;шагам и&nbsp;отдаёт результат человеку на&nbsp;проверку.</p>
+    </div>
+    <figure class="movement">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Схема турбийона: вращающаяся клетка с балансом внутри">
+        <circle cx="100" cy="100" r="97" fill="none" stroke="#2C4275" stroke-width="2"/>
+        <circle cx="100" cy="100" r="91" fill="none" stroke="#3A5288" stroke-width="0.6"/>
+        <g class="cage" fill="none" stroke="#D4D9E0">
+          <circle cx="100" cy="100" r="74" stroke-width="2.2"/>
+          <circle cx="100" cy="100" r="68" stroke-width="0.6" stroke-dasharray="1.6 3.2"/>
+          <path d="M100 100 L100 26 M100 100 L164.1 137 M100 100 L35.9 137" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="100" cy="26" r="4.2" fill="#16264A" stroke-width="1.4"/>
+          <circle cx="164.1" cy="137" r="4.2" fill="#16264A" stroke-width="1.4"/>
+          <circle cx="35.9" cy="137" r="4.2" fill="#16264A" stroke-width="1.4"/>
+          <g transform="translate(138 70)">
+            <circle r="13" stroke-width="1.2"/>
+            <path d="M0 -13 V13 M-13 0 H13 M-9.2 -9.2 L9.2 9.2 M-9.2 9.2 L9.2 -9.2" stroke-width="0.7"/>
+          </g>
+        </g>
+        <g class="balance" fill="none" stroke="#D4D9E0">
+          <circle cx="100" cy="100" r="44" stroke-width="3.2"/>
+          <path d="M100 56 V144 M56 100 H144" stroke-width="2"/>
+          <circle cx="100" cy="56" r="2.4" fill="#D4D9E0"/>
+          <circle cx="100" cy="144" r="2.4" fill="#D4D9E0"/>
+          <circle cx="56" cy="100" r="2.4" fill="#D4D9E0"/>
+          <circle cx="144" cy="100" r="2.4" fill="#D4D9E0"/>
+          <path d="M100 100 m0 -5 a5 5 0 1 1 -5 5 a9 9 0 1 1 9 9 a13 13 0 1 1 -13 -13 a17 17 0 1 1 17 17 a21 21 0 1 1 -21 -21" stroke="#CFE8C9" stroke-width="0.8"/>
+        </g>
+        <circle cx="100" cy="100" r="3.6" fill="#CFE8C9"/>
+      </svg>
+      <figcaption>Клетка турбийона обычно делает оборот за&nbsp;минуту</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="tasks" aria-labelledby="tasks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tasks-title">Семь задач для агента</h2>
+        <p>Цифр об&nbsp;экономии времени пока нет. Для каждой задачи указано, что засечь до и&nbsp;после.</p>
+      </div>
+
+      <article class="task">
+        <h3>Модель и&nbsp;характеристики по&nbsp;фото</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Для каждого снимка вручную искать модель, референс и&nbsp;характеристики. Референс — номер модели в&nbsp;каталоге производителя.</dd></div>
+          <div><dt>Что делает агент</dt><dd>По&nbsp;фото предлагает модель и&nbsp;референс, собирает характеристики: корпус, калибр, материалы. Отмечает, в&nbsp;чём не&nbsp;уверен. С&nbsp;часами всё сверяет человек.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько минут уходит на&nbsp;одну карточку часов сейчас и&nbsp;с&nbsp;агентом.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Посты и&nbsp;сторис для Instagram</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Писать текст поста по&nbsp;фото, потом сокращать его или переписывать, чтобы лучше продавал.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Из&nbsp;карточки часов пишет пост и&nbsp;сторис сразу в&nbsp;двух вариантах: коротком и&nbsp;подробном.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: время на&nbsp;один пост от&nbsp;готовых фото до&nbsp;публикации.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Переводы</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Клиенты из&nbsp;разных стран говорят по-русски и&nbsp;по-английски. Тексты и&nbsp;сообщения приходится переводить и&nbsp;проверять.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Переводит текст на&nbsp;английский и&nbsp;прикладывает русскую версию, чтобы можно было проверить смысл.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько переводов в&nbsp;неделю и&nbsp;сколько минут уходит на&nbsp;каждый.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Первый ответ в&nbsp;мессенджерах</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Клиент пишет в&nbsp;Telegram, Instagram или WhatsApp, какие часы ищет. На&nbsp;каждый запрос нужно ответить и&nbsp;уточнить детали.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Готовит черновик ответа с&nbsp;уточняющими вопросами: какая модель, новые или подержанные, к&nbsp;какому сроку. Отправляет человек.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: время от&nbsp;сообщения клиента до&nbsp;первого ответа.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Поиск часов под заказ</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Если нужной модели нет в&nbsp;наличии, искать её у&nbsp;продавцов и&nbsp;сравнивать цены и&nbsp;наличие.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Сводит найденные предложения в&nbsp;одну таблицу: состояние, комплект, цена, наличие, ссылка. Решение о&nbsp;покупке принимает человек.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько часов уходит на&nbsp;один поиск.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Учёт запросов и&nbsp;наличия</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Запросы, наличие, фото и&nbsp;история сделок хранятся в&nbsp;телефоне. Чтобы найти нужное, приходится листать чаты и&nbsp;галерею.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Ведёт таблицу запросов и&nbsp;таблицу наличия. Сообщает, когда в&nbsp;наличии появилась модель, которую кто-то ждёт.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько минут в&nbsp;день уходит на&nbsp;поиск нужного фото, сообщения или записи.</dd></div>
+        </dl>
+      </article>
+
+      <article class="task">
+        <h3>Отчёт о&nbsp;проверке часов</h3>
+        <dl>
+          <div><dt>Рутина, которая уходит</dt><dd>Чаще всего клиенты спрашивают: «Это точно оригинал?» и&nbsp;«Это точно новые часы?» На&nbsp;каждый такой вопрос нужен подробный ответ.</dd></div>
+          <div><dt>Что делает агент</dt><dd>Из&nbsp;заметок мастера после проверки собирает понятный отчёт для клиента: что проверили и&nbsp;что увидели. Саму проверку делает человек.</dd></div>
+          <div class="measure"><dt>Сколько времени экономит</dt><dd>Стоит измерить: сколько времени уходит на&nbsp;ответ о&nbsp;подлинности сейчас и&nbsp;с&nbsp;готовым отчётом.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="people-title">Что остаётся за&nbsp;людьми</h2>
+        <p>Агент готовит материалы. Решает и&nbsp;отвечает клиенту человек.</p>
+      </div>
+      <ul>
+        <li>
+          <h3>Проверка подлинности и&nbsp;состояния</h3>
+          <p>Её делает мастер с&nbsp;многолетним опытом в&nbsp;сервисном центре. Он&nbsp;разбирает механизм, видит полировку, вскрытие и&nbsp;чужое вмешательство.</p>
+        </li>
+        <li>
+          <h3>Цены и&nbsp;решения по&nbsp;сделкам</h3>
+          <p>Что купить, за&nbsp;сколько продать и&nbsp;какое предложение сделать клиенту, решает владелец.</p>
+        </li>
+        <li>
+          <h3>Сообщения клиентам и&nbsp;публикации</h3>
+          <p>Агент пишет черновик. Проверяет и&nbsp;отправляет человек.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="method-title">Как посчитать экономию</h2>
+        <p>Хватит секундомера в&nbsp;телефоне.</p>
+      </div>
+      <ol>
+        <li>Выберите одну задачу из&nbsp;списка.</li>
+        <li>Пять раз засеките, сколько она занимает сейчас.</li>
+        <li>Пять раз засеките её же с&nbsp;агентом.</li>
+        <li>Умножьте разницу на&nbsp;число повторов задачи в&nbsp;неделю. Получится время, которое освобождается за&nbsp;неделю.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Дубай, 2026</div>
+</footer>
+
+</body>
+</html>
